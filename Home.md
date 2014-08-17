@@ -241,4 +241,14 @@ entity Address derived PersistedEntity
 	}
 }
 ```
-
+## DDL generation
+Now that we defined the mappings we'll want the generate DDL-Statements to define the Database-Schema. To make that happen we need to create another .emap file inside the default-package of our emap-Project named `addressbook.emap` with the following content:
+```
+bundle AddressBook {
+	PersistedEntity,
+	AddressBook,
+	Person,
+	Address
+} databases "Oracle"
+```
+You simply reference the defined EMap-Definitions and define for which database type a DDL should be created. You might not have noticed this but while we started adding EMap-Definitions to our project a new folder started showing up named src-gen, add this folder as a source-folder to your project and you'll notice in there a bunch of java-files, sql-files with select queries and a folder named ddls with 2 SQL-Scripts who can be used to setup a database schema or completely drop it.
