@@ -192,3 +192,17 @@ entity Address derived PersistedEntity
 	}
 }
 ```
+### relation between objects
+we've for now mapped the simple attributes but what's missing is the relation between the EMF-Entities who are also defined inside the attributes-section of the emap-Files:
+
+**AddressBook.personList => Person**
+```
+entity AddressBook derived PersistedEntity
+{
+	attributes {
+		// ...
+		personList		=> resolve Person.selectAllForAddressBook(SID_ADDRESSBOOK)
+	}
+
+}
+```
