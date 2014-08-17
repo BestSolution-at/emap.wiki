@@ -16,7 +16,7 @@ EMap is buit on top of Xtext and so the DSL-Editor is tightly integrated into th
 Create an empty EMF-Project named `at.bestsolution.emap.demo.model` and create a `AddressBook.ecore` with a package named `addressbook` who uses `addressbook` as Ns prefix and `http://www.bestsolution.at/emap/addressbook` as the Ns URI.
 
 ```
-class PersistedEntity {
+abstract class PersistedEntity {
  sid : long
 }
 
@@ -41,4 +41,7 @@ class Address extends PersistedEntity {
 }
 ```
 
-## Define an emapping project
+## Define a mapping project
+Now that you have a model we can map that model to a database. We don't want to pollute our model definition with our persistence information we create an additional project named `at.bestsolution.emap.demo.model.emap` and add the following dependencies:
+* at.bestsolution.emap.demo.model
+* 
