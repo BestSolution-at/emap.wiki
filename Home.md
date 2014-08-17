@@ -8,11 +8,13 @@ EMap is fully integrated in OSGi and requires an OSGi-Environment to run and whi
 EMap is buit on top of Xtext and so the DSL-Editor is tightly integrated into the Eclipse IDE so to get started you should do the following:
 * Download the [Eclipse SDK](http://download.eclipse.org/eclipse/downloads/) or an Prebuilt distro like [e(fx)clipse](http://efxclipse.bestsolution.at/install.html)
 * Add an Update-Site which points to [EMap-Tooling p2-repository](http://downloads.foss.bestsolution.at/emap/tooling-nightly/site/)
-* Setup a target platform which holds (Hint **uncheck** "include required software"):
- * EMF-Runtime (e.g. from the [Luna-p2-repository](http://download.eclipse.org/releases/luna))
+* Setup a target platform which holds:
+ * Points to your current install
  * EMap-Runtime from [EMap-Runtime-p2-repository](http://downloads.foss.bestsolution.at/emap/runtime-nightly/site/)
 
 ## Define an Ecore model
+Create an empty EMF-Project named `at.bestsolution.emap.demo.model` and create a `AddressBook.ecore` with a package named `addressbook` who uses `addressbook` as Ns prefix and `http://www.bestsolution.at/emap/addressbook` as the Ns URI.
+
 ```
 class PersistedEntity {
  sid : long
