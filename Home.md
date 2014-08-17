@@ -252,3 +252,16 @@ bundle AddressBook {
 } databases "Oracle"
 ```
 You simply reference the defined EMap-Definitions and define for which database type a DDL should be created. You might not have noticed this but while we started adding EMap-Definitions to our project a new folder started showing up named src-gen, add this folder as a source-folder to your project and you'll notice in there a bunch of java-files, sql-files with select queries and a folder named ddls with 2 SQL-Scripts who can be used to setup a database schema or completely drop it.
+
+### Usage in Java code
+Now we have the mappings and we have setup a database what is still missing is information how we can access the data inside your applications. If you browse through the src-gen dir you'll notice:
+* interface definitions inside the `addressbook`-package
+* classes implementing above interfaces in `addressbook.java`-package
+
+```java
+public interface AddressBookMapper extends 
+  ConcreteObjectMapper<AddressBook,at.bestsolution.persistence.MappedQuery<AddressBook>> {
+	public List<addressbook.AddressBook> selectAll();
+	public AddressBook selectById(long sid);
+}
+```
