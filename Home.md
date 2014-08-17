@@ -1,5 +1,5 @@
 # Introduction
-EMap is a simple way to map your EMF-Objects into a relational datastore like H2, Oracle, Firebird. The mapping between EMF and the datastore is defined using a DSL which as an output generates multiple things:
+EMap is a simple way to map your EMF-Objects into a relational datastore like H2, Oracle, Firebird, ... . The mapping between EMF and the datastore is defined using a DSL which as an output generates multiple things:
 * Java-Mapping code you can use to fetch, create, update and delete data EMF-Objects
 * DDL scripts to create and drop your database
 EMap is fully integrated in OSGi and requires an OSGi-Environment to run and while it should run on any OSGi-Framework we're only testing it on Equinox
@@ -18,6 +18,10 @@ Create an empty EMF-Project named `at.bestsolution.emap.demo.model` and create a
 ```
 abstract class PersistedEntity {
  sid : long
+ createUser: String
+ createDate: Date
+ updateUser: String
+ updateDate: Date
 }
 
 class AddressBook extends PersistedEntity {
@@ -40,6 +44,7 @@ class Address extends PersistedEntity {
  city: String
 }
 ```
+After you defined the Ecore-Model you should create a AddressBook.genmodel and generate the Java-Code for the model you defined
 
 ## Define a mapping project
 Now that you have a model we can map that model to a database. We don't want to pollute our model definition with our persistence information we create an additional project named `at.bestsolution.emap.demo.model.emap` and add the following dependencies:
@@ -48,3 +53,5 @@ Now that you have a model we can map that model to a database. We don't want to 
 * at.bestsolution.persistence.java
 * at.bestsolution.persistence.model
 * org.apache.log4j
+
+The last step is to create a package named `addressbook` inside the `src`-folder.
