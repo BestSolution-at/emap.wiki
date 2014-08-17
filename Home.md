@@ -263,5 +263,25 @@ public interface AddressBookMapper extends
   ConcreteObjectMapper<AddressBook,at.bestsolution.persistence.MappedQuery<AddressBook>> {
 	public List<addressbook.AddressBook> selectAll();
 	public AddressBook selectById(long sid);
+	// ...
 }
 ```
+
+```java
+public interface ConcreteObjectMapper<O, C extends MappedQuery<O>> extends ObjectMapper<O> {
+	// ...
+}
+```
+
+```java
+public interface ObjectMapper<O> {
+	public void update(O object);
+	public void insert(O object);
+	public void delete(O object);
+	public void delete(O... object);
+	public void deleteById(Object... id);
+	public void deleteAll();
+	// ...
+}
+```
+which means for each EMF-Entity you get a typesafe ObjectMapper-instance who allows you find objects using the queries you defined and modify (insert/update/delete) entities from the persistent store.
