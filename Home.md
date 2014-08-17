@@ -77,3 +77,19 @@ Let's look at it line by line:
 * the keyword `entity` defines that we are talking about an entity and `abstract` means that the entity can not be persisted
 * the next line starting with `etype` specifies which EMF-Object we map to and uses the NS-URI and the entity name
 * the following section started with `attributes` defines to which column-name in the database the attribute in the EMF-Object maps to. EMF-Object attributes are on the left, column-names at the right
+
+The next entity we are mapping is the `AddressBook`:
+```
+package addressbook;
+
+entity AddressBook derived PersistedEntity
+{
+	etype "http://www.bestsolution.at/emap/addressbook"#AddressBook
+	
+	attributes {
+		primarykey sid 	=> SID_ADDRESSBOOK generatedby { "Oracle" seqnext "SEQ_SID_ADDRESSBOOK" },
+		name			=> NAME
+	}
+}
+```
+This now a bit more interesting. The first interesting thing to notice is that `AddressBook` is defines that it is `derived` from `PersistedEntity`. With the keyword `primarykey` we define that the `sid`-attribute is a the primarykey column in the database and in an Oracle database it is populated with a sequence named `SEQ_SID_ADDRESSBOOK`.
