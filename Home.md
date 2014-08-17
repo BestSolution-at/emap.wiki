@@ -206,3 +206,14 @@ entity AddressBook derived PersistedEntity
 
 }
 ```
+So to resolve the `personList` for an address-book we simply reference the query we defined inside the Person.emap the back reference is mapped like this:
+
+**Person.addressBook => AddressBook**
+entity Person derived PersistedEntity
+{
+	attributes {
+		// ...
+		addressBook		=> resolve AddressBook.selectById(FK_ADDRESSBOOK)
+	}
+}
+
