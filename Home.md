@@ -144,3 +144,25 @@ entity AddressBook derived PersistedEntity
 	}
 }
 ```
+This to note are:
+* `default` keyword defines a default query to execute if no database specific query is defined
+* the `single` keyword defines that this query as only one result at most
+* you can use `${...}` in your where-condition string to access parameters passed to the query
+ 
+For Person.emap:
+```
+entity Person derived PersistedEntity
+	// ...
+	queries {
+		selectAll() {
+			default Person FROM '"PERSON"'
+		},
+		single selectById(primarykey long sid) {
+			default Person FROM '"PERSON"' WHERE "SID_PERSON = ${sid}"
+		},
+		selectAllForAddressBook(long sidAddressBook) {
+			default Person FROM '"PERSON"' WHERE "FK_ADDRESSBOOK = ${sidAddressBook}"
+		}
+	}
+}
+```
