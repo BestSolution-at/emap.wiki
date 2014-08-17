@@ -57,6 +57,7 @@ Now that you have a model we can map that model to a database. We don't want to 
 The last step is to create a package named `addressbook` inside the `src`-folder.
 
 ## Map the EMF-Objects
+### Mapping of simple attributes
 The mapping between the EMF-Objects and the database is store in files of with the extension .emap. The first mapping we need is for the abstract `PersistedEntity`:
 ```
 package addressbook;
@@ -104,10 +105,11 @@ entity Person derived PersistedEntity
 	etype "http://www.bestsolution.at/emap/addressbook"#Person
 	
 	attributes {
-		primarykey sid	=> SID_PERSON generatedby { "Oracle" seqnext "SEQ_SID_PERSON" },
-		birthday 		=> BIRTHDAY,
-		firstname 		=> FIRSTNAME,
-		lastname 		=> LASTNAME
+		primarykey sid	=> SID_PERSON 
+                            generatedby { "Oracle" seqnext "SEQ_SID_PERSON" },
+		birthday 	=> BIRTHDAY,
+		firstname 	=> FIRSTNAME,
+		lastname 	=> LASTNAME
 	}
 }
 ```
@@ -118,7 +120,27 @@ entity Address derived PersistedEntity
 {
 	etype "http://www.bestsolution.at/emap/addressbook"#Address
 	attributes {
-		primarykey sid	=> SID_ADDRESS generatedby { "Oracle" seqnext "SEQ_SID_ADDRESS" }
+		primarykey sid	=> SID_ADDRESS 
+                            generatedby { "Oracle" seqnext "SEQ_SID_ADDRESS" },
+		city 			=> CITY,
+		street 			=> STREET,
+		zip 			=> ZIP
+	}
+}
+```
+### Defining queries to find objects
+The next step in our mapping is to define the queries we execute to find the objects in the database. The queries are stored in a section named queries and e.g. looks like this for AddressBook.emap:
+```
+entity AddressBook derived PersistedEntity
+{
+	// ...
+	queries {
+		selectAll() {
+			default AddressBook FROM '"ADDRESSBOOK"'
+		},
+		single selectById(long sid) {
+			default AddressBook FROM '"ADDRESSBOOK"' WHERE "SID_ADDRESSBOOK = ${sid}"
+		}
 	}
 }
 ```
