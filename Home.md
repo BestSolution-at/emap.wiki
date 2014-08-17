@@ -87,9 +87,38 @@ entity AddressBook derived PersistedEntity
 	etype "http://www.bestsolution.at/emap/addressbook"#AddressBook
 	
 	attributes {
-		primarykey sid 	=> SID_ADDRESSBOOK generatedby { "Oracle" seqnext "SEQ_SID_ADDRESSBOOK" },
+		primarykey sid 	=> SID_ADDRESSBOOK 
+                    generatedby { "Oracle" seqnext "SEQ_SID_ADDRESSBOOK" },
 		name			=> NAME
 	}
 }
 ```
 This now a bit more interesting. The first interesting thing to notice is that `AddressBook` is defines that it is `derived` from `PersistedEntity`. With the keyword `primarykey` we define that the `sid`-attribute is a the primarykey column in the database and in an Oracle database it is populated with a sequence named `SEQ_SID_ADDRESSBOOK`.
+
+The other entities Person and Address follow the same scheme:
+```
+package addressbook;
+
+entity Person derived PersistedEntity
+{
+	etype "http://www.bestsolution.at/emap/addressbook"#Person
+	
+	attributes {
+		primarykey sid	=> SID_PERSON generatedby { "Oracle" seqnext "SEQ_SID_PERSON" },
+		birthday 		=> BIRTHDAY,
+		firstname 		=> FIRSTNAME,
+		lastname 		=> LASTNAME
+	}
+}
+```
+```
+package addressbook;
+
+entity Address derived PersistedEntity
+{
+	etype "http://www.bestsolution.at/emap/addressbook"#Address
+	attributes {
+		primarykey sid	=> SID_ADDRESS generatedby { "Oracle" seqnext "SEQ_SID_ADDRESS" }
+	}
+}
+```
