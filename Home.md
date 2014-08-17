@@ -14,12 +14,16 @@ EMap is buit on top of Xtext and so the DSL-Editor is tightly integrated into th
 
 ## Define an Ecore model
 ```
-class AddressBook {
+class PersistedEntity {
+ sid : long
+}
+
+class AddressBook extends PersistedEntity {
  personList: List<Person> // containment & opposite Person.addressBook
  name: String
 }
 
-class Person {
+class Person extends PersistedEntity {
  addressBook: AddressBook // reference & opposite AddressBook.personList
  firstname: String
  lastname: String
@@ -27,7 +31,7 @@ class Person {
  address: Address // containment & opposite Address.person
 }
 
-class Address {
+class Address extends PersistedEntity {
  person: Person // reference & opposite Person.address
  street: String
  zip: String
