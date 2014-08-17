@@ -44,4 +44,7 @@ class Address extends PersistedEntity {
 ## Define a mapping project
 Now that you have a model we can map that model to a database. We don't want to pollute our model definition with our persistence information we create an additional project named `at.bestsolution.emap.demo.model.emap` and add the following dependencies:
 * at.bestsolution.emap.demo.model
-* 
+* at.bestsolution.persistence
+* at.bestsolution.persistence.java
+* at.bestsolution.persistence.model
+* org.apache.log4j
