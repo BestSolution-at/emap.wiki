@@ -253,7 +253,7 @@ bundle AddressBook {
 ```
 You simply reference the defined EMap-Definitions and define for which database type a DDL should be created. You might not have noticed this but while we started adding EMap-Definitions to our project a new folder started showing up named src-gen, add this folder as a source-folder to your project and you'll notice in there a bunch of java-files, sql-files with select queries and a folder named ddls with 2 SQL-Scripts who can be used to setup a database schema or completely drop it.
 
-### Usage in Java code
+## Usage in Java code
 Now we have the mappings and we have setup a database what is still missing is information how we can access the data inside your applications. If you browse through the src-gen dir you'll notice:
 * interface definitions inside the `addressbook`-package
 * classes implementing above interfaces in `addressbook.java`-package
@@ -284,4 +284,4 @@ public interface ObjectMapper<O> {
 	// ...
 }
 ```
-which means for each EMF-Entity you get a typesafe ObjectMapper-instance who allows you find objects using the queries you defined and modify (insert/update/delete) entities from the persistent store.
+which means for each EMF-Entity you get a typesafe ObjectMapper-instance who allows you find objects using the queries you defined and modify (insert/update/delete) entities from the persistent store. As a final step you should export the the `addressbook`-package (and only this!) in your `MANIFEST.MF` so that you can reference them in your OSGi application
