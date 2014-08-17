@@ -302,3 +302,14 @@ private void showAddressBookEntries(Session session) {
 	}
 }
 ```
+So the only last missing piece is how to get access to a `Session`. You get access to a `Session`-Instance using an OSGi-Service named `SessionFactory` which is registered inside the OSGi-Service registry and can be access through it or of you use Declarative-Services all that you need to do is something like this:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="at.bestsolution.emap.demo.app.addressdemocomponent">
+   <implementation class="at.bestsolution.emap.demo.app.AddressDemoComponent"/>
+   <service>
+      <provide interface="at.bestsolution.emap.demo.app.AddressDemoComponent"/>
+   </service>
+   <reference bind="setSessionFactory" cardinality="1..1" interface="at.bestsolution.persistence.SessionFactory" name="SessionFactory" policy="static"/>
+</scr:component>
+```
