@@ -9,7 +9,7 @@ EMap is buit on top of Xtext and so the DSL-Editor is tightly integrated into th
 * Download the [Eclipse SDK](http://download.eclipse.org/eclipse/downloads/) or an Prebuilt distro like [e(fx)clipse](http://efxclipse.bestsolution.at/install.html)
 * Add an Update-Site which points to [EMap-Tooling p2-repository](http://downloads.foss.bestsolution.at/emap/tooling-nightly/site/)
 * Setup a target platform which holds:
- * Points to your current install
+ * Points to your current install (**in a real world application you should not do this!**)
  * EMap-Runtime from [EMap-Runtime-p2-repository](http://downloads.foss.bestsolution.at/emap/runtime-nightly/site/)
 
 ## Define an Ecore model
