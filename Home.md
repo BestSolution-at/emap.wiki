@@ -314,7 +314,7 @@ So the only last missing piece is how to get access to a `Session`. You get acce
 </scr:component>
 ```
 and in a DS-Managed class
-```
+```java
 public class AddressDemoComponent {
 	private SessionFactory sessionFactory;
 	private Session session;
