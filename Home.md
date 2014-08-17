@@ -139,7 +139,8 @@ entity AddressBook derived PersistedEntity
 			default AddressBook FROM '"ADDRESSBOOK"'
 		},
 		single selectById(long sid) {
-			default AddressBook FROM '"ADDRESSBOOK"' WHERE "SID_ADDRESSBOOK = ${sid}"
+			default AddressBook FROM '"ADDRESSBOOK"' 
+			  WHERE "SID_ADDRESSBOOK = ${sid}"
 		}
 	}
 }
@@ -152,16 +153,39 @@ This to note are:
 For Person.emap:
 ```
 entity Person derived PersistedEntity
+{
 	// ...
 	queries {
 		selectAll() {
 			default Person FROM '"PERSON"'
 		},
 		single selectById(primarykey long sid) {
-			default Person FROM '"PERSON"' WHERE "SID_PERSON = ${sid}"
+			default Person FROM '"PERSON"' 
+			  WHERE "SID_PERSON = ${sid}"
 		},
 		selectAllForAddressBook(long sidAddressBook) {
-			default Person FROM '"PERSON"' WHERE "FK_ADDRESSBOOK = ${sidAddressBook}"
+			default Person FROM '"PERSON"' 
+			  WHERE "FK_ADDRESSBOOK = ${sidAddressBook}"
+		}
+	}
+}
+```
+The only new thing to notice is the usage of primarykey which should have been used for `AddressBook.selectById` as well because it allows for internal optimizations and beside the 2 default queries I'd recommend to have for each mapping there's a method to find all `Person`-Entities for a given `Addressbook`-Id.
+
+For Address.emap:
+```
+entity Address derived PersistedEntity
+{
+	// ...
+	queries {
+		selectAll() {
+			default Address FROM '"ADDRESS"'
+		},
+		single selectById(primarykey long sid) {
+			default Address FROM '"ADDRESS"' WHERE "SID_ADDRESS = ${sid}"
+		},
+		single selectForPerson(long sidPerson) {
+			default Address FROM '"ADDRESS"' WHERE "FK_PERSON = ${sidPerson}"
 		}
 	}
 }
