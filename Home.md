@@ -313,3 +313,22 @@ So the only last missing piece is how to get access to a `Session`. You get acce
    <reference bind="setSessionFactory" cardinality="1..1" interface="at.bestsolution.persistence.SessionFactory" name="SessionFactory" policy="static"/>
 </scr:component>
 ```
+and in a DS-Managed class
+```
+public class AddressDemoComponent {
+	private SessionFactory sessionFactory;
+	private Session session;
+	
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		this.sessionFactory = sessionFactory;
+	}
+	
+	public Session getSession() {
+		if( session == null ) {
+			session = sessionFactory.createSession();
+		}
+		return session;
+	}
+	// ...
+}
+```
