@@ -40,3 +40,5 @@ class Address extends PersistedEntity {
  city: String
 }
 ```
+
+## Define an emapping project
