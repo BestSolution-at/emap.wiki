@@ -284,4 +284,21 @@ public interface ObjectMapper<O> {
 	// ...
 }
 ```
-which means for each EMF-Entity you get a typesafe ObjectMapper-instance who allows you find objects using the queries you defined and modify (insert/update/delete) entities from the persistent store. As a final step you should export the the `addressbook`-package (and only this!) in your `MANIFEST.MF` so that you can reference them in your OSGi application
+which means for each EMF-Entity you get a typesafe ObjectMapper-instance who allows you find objects using the queries you defined and modify (insert/update/delete) entities from the persistent store. As a final step you should export the the `addressbook`-package (and only this!) in your `MANIFEST.MF` so that you can reference them in your OSGi application.
+
+### Make use of the mapper
+As outlined above you only export the interfaces not their implementation so how do you get access to an instance of them in your OSGi-Application? You can get access to it using an instance of type `Session`
+
+```java
+private void showAddressBookEntries(Session session) {
+	AddressBookMapper bookMapper = session.createMapper(AddressBookMapper.class);
+		
+	for( AddressBook b : bookMapper.selectAll() ) {
+		System.out.println("Addressbook '"+b.getName()+"' ");
+		System.out.println("=====================================================");
+		for( Person p : b.getPersonList() ) {
+			System.out.println( p.getLastname() + ", " + p.getFirstname() + " from " + p.getAddress().getCity());
+		}
+	}
+}
+```
