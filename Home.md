@@ -55,3 +55,25 @@ Now that you have a model we can map that model to a database. We don't want to 
 * org.apache.log4j
 
 The last step is to create a package named `addressbook` inside the `src`-folder.
+
+## Map the EMF-Objects
+The mapping between the EMF-Objects and the database is store in files of with the extension .emap. The first mapping we need is for the abstract `PersistedEntity`:
+```
+package addressbook;
+
+abstract entity PersistedEntity
+{
+	etype "http://www.bestsolution.at/emap/addressbook"#PersistedEntity
+	attributes {
+		createUser	=> CREATE_USER,
+		createDate	=> CREATE_DATE,
+		updateUser	=> UPDATE_USER,
+		updateDate	=> UPDATE_DATE
+	}
+}
+```
+Let's look at it line by line:
+* defines the `package` which is the same as the one of the EMF-Object
+* the keyword `entity` defines that we are talking about an entity and `abstract` means that the entity can not be persisted
+* the next line starting with `etype` specifies which EMF-Object we map to and uses the NS-URI and the entity name
+* the following section started with `attributes` defines to which column-name in the database the attribute in the EMF-Object maps to. EMF-Object attributes are on the left, column-names at the right
