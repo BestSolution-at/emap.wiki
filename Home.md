@@ -182,10 +182,12 @@ entity Address derived PersistedEntity
 			default Address FROM '"ADDRESS"'
 		},
 		single selectById(primarykey long sid) {
-			default Address FROM '"ADDRESS"' WHERE "SID_ADDRESS = ${sid}"
+			default Address FROM '"ADDRESS"' 
+			  WHERE "SID_ADDRESS = ${sid}"
 		},
 		single selectForPerson(long sidPerson) {
-			default Address FROM '"ADDRESS"' WHERE "FK_PERSON = ${sidPerson}"
+			default Address FROM '"ADDRESS"' 
+			  WHERE "FK_PERSON = ${sidPerson}"
 		}
 	}
 }
