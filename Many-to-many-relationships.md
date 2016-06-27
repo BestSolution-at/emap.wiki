@@ -10,13 +10,13 @@ entity FileRole {
 ...
 activities => resolve FileActivity.selectAllForRole( SID) FileActivity.filePersonList on FILEACTIVITY_FILEROLE.FK_FILEROLE
 ...
-
-
 queries {
 ...
 	  selectAllForFileActivity(long rSid) {
 	  	default FileRole FROM "FILE_ROLE" WHERE "FK_FILE_PERSON_LIST = ${rSid}" 
 	  }
+
+
 
 entity FileActivity {
 ...
@@ -25,7 +25,7 @@ fileRoleList	=> resolve FileRole.selectAllForFileActivity( SID ) FileRole.activi
  queries {
 ...
 	  selectAllForRole(long rSid) {
-	  ``	defa ult F> ileActivity FROM "FILE_ACTIVITY" WHERE "FK_FILE = ${rSid}``" ``
+	  ``	default F> ileActivity FROM "FILE_ACTIVITY" WHERE "FK_FILE = ${rSid}``" ``
 ``	 }
 }
 
